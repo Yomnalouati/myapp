@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Mono:wght@300;400;500&display=swap');
+
+:root {
+  --bg: #08080f;
+  --surface: #0f0f1e;
+  --surface-raised: #161628;
+  --border: rgba(255, 255, 255, 0.07);
+  --accent: #c9a84c;
+  --accent-soft: rgba(201, 168, 76, 0.15);
+  --accent-glow: rgba(201, 168, 76, 0.35);
+  --text-primary: #f0ede6;
+  --text-secondary: #8a8799;
+  --text-muted: #4a4760;
+  --gradient-card: linear-gradient(145deg, #141428 0%, #0c0c1a 100%);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  font-family: 'DM Mono', monospace;
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+.app-wrapper {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px 20px;
+  overflow: hidden;
+}
+
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.25;
+  pointer-events: none;
+  animation: drift 12s ease-in-out infinite;
+}
+.orb-1 { width: 500px; height: 500px; background: radial-gradient(circle, #c9a84c, transparent 70%); top: -150px; right: -100px; }
+.orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, #5c4bff, transparent 70%); bottom: -100px; left: -80px; animation-delay: -4s; }
+.orb-3 { width: 300px; height: 300px; background: radial-gradient(circle, #ff4b8b, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: -8s; }
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 15px) scale(0.97); }
+}
+
+.content-center {
+  width: 100%;
+  max-width: 520px;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.8s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.store-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.store-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; }
+.store-tagline { font-size: 0.65rem; color: var(--text-muted); letter-spacing: 0.2em; text-transform: uppercase; }
+
+.product-card {
+  background: var(--gradient-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 20px !important;
+  overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04) !important;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 50px 100px rgba(0,0,0,0.6), 0 0 40px var(--accent-glow) !important; }
+
+.card-image-section {
+  position: relative;
+  background: linear-gradient(160deg, #1a1a35 0%, #0d0d1f 100%);
+  padding: 40px 30px;
+  display: flex;
+  justify-content: center;
+}
+.product-image-wrapper { position: relative; display: inline-block; }
+.product-image {
+  width: 260px; height: 200px; object-fit: contain;
+  position: relative; z-index: 1;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6));
+  animation: floatImg 6s ease-in-out infinite;
+}
+@keyframes floatImg {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+.image-glow {
+  position: absolute; inset: 10px;
+  background: radial-gradient(ellipse, var(--accent-glow) 0%, transparent 70%);
+  border-radius: 50%; filter: blur(20px); z-index: 0;
+}
+.badge-new {
+  position: absolute !important; top: 16px; right: 16px;
+  background: var(--accent) !important; color: #000 !important;
+  font-family: 'DM Mono', monospace !important; font-size: 0.6rem !important;
+  font-weight: 500 !important; letter-spacing: 0.15em !important;
+  padding: 5px 10px !important; border-radius: 4px !important;
+}
+
+.card-body-custom { padding: 28px !important; background: transparent !important; }
+.card-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+
+.product-name { flex: 1; }
+.name-tag { display: inline-block; font-size: 0.58rem; letter-spacing: 0.2em; color: var(--text-muted); margin-bottom: 6px; }
+.product-name h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--text-primary); line-height: 1.2; margin: 0; }
+
+.product-price { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
+.currency { font-size: 0.75rem; color: var(--accent); font-weight: 300; line-height: 1; margin-top: 4px; }
+.amount { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1; }
+.price-label { font-size: 0.55rem; letter-spacing: 0.15em; color: #4caf7a; margin-top: 4px; background: rgba(76,175,122,0.1); padding: 2px 6px; border-radius: 3px; border: 1px solid rgba(76,175,122,0.2); }
+
+.divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 0 0 18px; }
+
+.product-description p { font-size: 0.78rem; line-height: 1.75; color: var(--text-secondary); font-weight: 300; letter-spacing: 0.01em; margin: 0 0 20px; }
+
+.card-actions { display: flex; gap: 10px; margin-bottom: 20px; }
+.btn-add-cart {
+  flex: 1;
+  background: var(--accent) !important; border: none !important; color: #000 !important;
+  font-family: 'DM Mono', monospace !important; font-size: 0.72rem !important;
+  font-weight: 500 !important; letter-spacing: 0.12em !important; text-transform: uppercase !important;
+  padding: 12px !important; border-radius: 10px !important; transition: all 0.3s ease !important;
+}
+.btn-add-cart:hover { background: #e0b955 !important; transform: translateY(-2px) !important; box-shadow: 0 8px 24px var(--accent-glow) !important; }
+.btn-wishlist {
+  background: var(--surface-raised) !important; border: 1px solid var(--border) !important;
+  color: var(--text-secondary) !important; font-size: 1.1rem !important;
+  width: 46px !important; height: 46px !important; padding: 0 !important;
+  border-radius: 10px !important; transition: all 0.3s ease !important;
+}
+.btn-wishlist:hover { color: #ff4b8b !important; border-color: rgba(255,75,139,0.3) !important; background: rgba(255,75,139,0.05) !important; }
+
+.card-footer-info { display: flex; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--border); }
+.card-footer-info span { font-size: 0.6rem; color: var(--text-muted); letter-spacing: 0.05em; }
+
+.greeting-section {
+  margin-top: 28px;
+  display: flex; align-items: center; gap: 14px;
+  padding: 18px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  animation: fadeUp 0.8s ease 0.3s both;
+}
+.greeting-avatar { flex-shrink: 0; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; border: 2px solid var(--accent); box-shadow: 0 0 16px var(--accent-glow); }
+.avatar-img { width: 100%; height: 100%; object-fit: cover; }
+.greeting-text { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-secondary); letter-spacing: 0.02em; }
+.greeting-text strong { color: var(--accent); font-weight: 500; }
+.greeting-wave { font-size: 1.2rem; animation: wave 1.5s ease-in-out infinite; display: inline-block; }
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(20deg); }
+  75% { transform: rotate(-10deg); }
+}
